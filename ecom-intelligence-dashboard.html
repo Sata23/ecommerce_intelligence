@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Commerce — AI-First E-Commerce Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#04070f;
+  --surface-0:rgba(8,14,28,1);
+  --surface-1:rgba(13,21,40,0.95);
+  --surface-2:rgba(18,30,55,0.7);
+  --surface-3:rgba(25,40,72,0.5);
+  --g1:rgba(255,255,255,0.04);
+  --g2:rgba(255,255,255,0.07);
+  --g3:rgba(255,255,255,0.12);
+  --b1:rgba(255,255,255,0.06);
+  --b2:rgba(255,255,255,0.12);
+  --b3:rgba(255,255,255,0.22);
+  --neon-a:#00f5c8;
+  --neon-b:#4d9fff;
+  --neon-c:#ff6b9d;
+  --neon-d:#ffd166;
+  --neon-e:#b06fff;
+  --t1:rgba(255,255,255,0.95);
+  --t2:rgba(255,255,255,0.6);
+  --t3:rgba(255,255,255,0.3);
+  --font:'Outfit',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html,body{height:100%;background:var(--ink);color:var(--t1);font-family:var(--font);font-size:13px;overflow:hidden}
+
+/* BG */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg::before{content:'';position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(0,245,200,0.07),transparent 65%);top:-300px;left:-200px;animation:pulse 12s ease-in-out infinite alternate}
+.bg::after{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(77,159,255,0.09),transparent 65%);bottom:-200px;right:-150px;animation:pulse 15s ease-in-out infinite alternate-reverse}
+.bg-dot{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(176,111,255,0.07),transparent 65%);top:45%;left:45%;animation:pulse 18s ease-in-out infinite alternate}
+@keyframes pulse{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.15) translate(20px,15px)}}
+
+/* GRID */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:220px 1fr;grid-template-rows:56px 1fr;height:100vh}
+
+/* SIDEBAR */
+.sidebar{grid-row:1/3;background:rgba(8,14,28,0.98);border-right:1px solid var(--b1);backdrop-filter:blur(24px);display:flex;flex-direction:column;padding:0 12px 16px;overflow-y:auto;scrollbar-width:none}
+.sidebar::-webkit-scrollbar{display:none}
+.logo-area{padding:16px 8px 20px;border-bottom:1px solid var(--b1);margin-bottom:12px}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-gem{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--neon-a),var(--neon-b));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.logo-name{font-size:17px;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(90deg,var(--neon-a),var(--neon-b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-tag{font-size:10px;color:var(--t3);letter-spacing:0.6px;text-transform:uppercase;margin-top:1px}
+.nav-group{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--t3);padding:10px 8px 4px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;cursor:pointer;color:var(--t2);transition:all 0.18s;border:1px solid transparent;font-size:13px;font-weight:400;margin-bottom:1px}
+.nav-item:hover{background:var(--g2);color:var(--t1)}
+.nav-item.active{background:var(--g3);border-color:var(--b2);color:var(--t1)}
+.nav-icon{font-size:15px;width:17px;text-align:center;flex-shrink:0}
+.nav-pip{margin-left:auto;font-size:10px;padding:1px 7px;border-radius:99px;font-weight:600}
+.pip-a{background:rgba(0,245,200,0.15);color:var(--neon-a)}
+.pip-b{background:rgba(255,107,157,0.15);color:var(--neon-c)}
+.pip-c{background:rgba(77,159,255,0.15);color:var(--neon-b)}
+.sidebar-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--b1)}
+.user-row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;cursor:pointer;transition:all 0.15s}
+.user-row:hover{background:var(--g2)}
+.u-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.u-name{font-size:12.5px;font-weight:500}
+.u-role{font-size:10px;color:var(--t3)}
+.ai-status{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:rgba(0,245,200,0.06);border:1px solid rgba(0,245,200,0.15);margin-bottom:8px}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:var(--neon-a);animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+.ai-status-text{font-size:11px;color:var(--neon-a)}
+
+/* TOPBAR */
+.topbar{grid-column:2;background:rgba(8,14,28,0.9);border-bottom:1px solid var(--b1);backdrop-filter:blur(20px);display:flex;align-items:center;gap:12px;padding:0 24px}
+.tb-title{font-size:16px;font-weight:700;letter-spacing:-0.3px;flex:1}
+.search{display:flex;align-items:center;gap:7px;background:var(--g2);border:1px solid var(--b1);border-radius:10px;padding:6px 13px;width:260px;transition:all 0.2s}
+.search:focus-within{border-color:rgba(0,245,200,0.4);box-shadow:0 0 20px rgba(0,245,200,0.08)}
+.search input{background:none;border:none;outline:none;color:var(--t1);font-family:var(--font);font-size:12.5px;flex:1}
+.search input::placeholder{color:var(--t3)}
+.tb-btn{display:flex;align-items:center;gap:6px;padding:6px 13px;border-radius:9px;border:1px solid var(--b2);background:var(--g2);color:var(--t1);cursor:pointer;font-family:var(--font);font-size:12.5px;transition:all 0.18s;white-space:nowrap}
+.tb-btn:hover{background:var(--g3);border-color:var(--b3)}
+.tb-btn.cta{background:linear-gradient(135deg,var(--neon-a),#00c89e);border:none;color:#000;font-weight:600;box-shadow:0 4px 18px rgba(0,245,200,0.25)}
+.tb-btn.cta:hover{opacity:0.9;transform:translateY(-1px)}
+
+/* CONTENT */
+.content{grid-column:2;overflow-y:auto;padding:20px 24px;scrollbar-width:thin;scrollbar-color:var(--b2) transparent;display:flex;flex-direction:column;gap:16px}
+.content::-webkit-scrollbar{width:5px}
+.content::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+
+/* SECTIONS */
+.sec{display:none;animation:fadein 0.3s ease}
+.sec.active{display:contents}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.glass{background:var(--g1);backdrop-filter:blur(20px);border:1px solid var(--b1);border-radius:16px;padding:18px;transition:border-color 0.2s}
+.glass:hover{border-color:var(--b2)}
+.glass-bright{background:var(--g2);border:1px solid var(--b2)}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{background:var(--g1);border:1px solid var(--b1);border-radius:14px;padding:16px;position:relative;overflow:hidden;transition:all 0.2s;cursor:default}
+.kpi::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,0.025),transparent);pointer-events:none}
+.kpi:hover{border-color:var(--b2);transform:translateY(-2px)}
+.kpi-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.kpi-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.7px;color:var(--t3);font-weight:600}
+.kpi-icon{font-size:18px;opacity:0.5}
+.kpi-val{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1;margin-bottom:5px}
+.kpi-sub{font-size:11px;display:flex;align-items:center;gap:4px;color:var(--t3)}
+.up{color:var(--neon-a)}
+.down{color:var(--neon-c)}
+.c-a{color:var(--neon-a)}
+.c-b{color:var(--neon-b)}
+.c-c{color:var(--neon-c)}
+.c-d{color:var(--neon-d)}
+.c-e{color:var(--neon-e)}
+
+/* GRID LAYOUTS */
+.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.g2e{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+.card-hd{font-size:13px;font-weight:700;letter-spacing:-0.2px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.card-hd-icon{opacity:0.6;margin-right:6px}
+.card-tag{font-size:10px;background:var(--g2);border:1px solid var(--b1);border-radius:99px;padding:2px 9px;color:var(--t3);font-weight:400}
+
+/* CHART WRAPPERS */
+.ch{position:relative;width:100%;height:180px}
+.ch-tall{position:relative;width:100%;height:220px}
+.ch-sm{position:relative;width:100%;height:140px}
+
+/* FUNNEL */
+.funnel{display:flex;flex-direction:column;gap:7px}
+.funnel-row{display:flex;align-items:center;gap:10px}
+.f-lbl{font-size:12px;color:var(--t2);width:130px;flex-shrink:0}
+.f-track{flex:1;height:7px;background:var(--g3);border-radius:4px;overflow:hidden}
+.f-fill{height:100%;border-radius:4px}
+.f-val{font-size:11px;color:var(--t3);width:42px;text-align:right;flex-shrink:0}
+
+/* TABLE */
+.dtable{width:100%;border-collapse:collapse}
+.dtable th{font-size:10px;text-transform:uppercase;letter-spacing:0.7px;color:var(--t3);font-weight:600;padding:0 12px 9px;text-align:left;border-bottom:1px solid var(--b1)}
+.dtable td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:12.5px;color:var(--t2);transition:background 0.12s;vertical-align:middle}
+.dtable tr:last-child td{border-bottom:none}
+.dtable tr:hover td{background:var(--g1);color:var(--t1)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:2px 8px;border-radius:99px;border:1px solid;font-weight:500}
+.pl-a{color:var(--neon-a);border-color:rgba(0,245,200,0.25);background:rgba(0,245,200,0.07)}
+.pl-b{color:var(--neon-b);border-color:rgba(77,159,255,0.25);background:rgba(77,159,255,0.07)}
+.pl-c{color:var(--neon-c);border-color:rgba(255,107,157,0.25);background:rgba(255,107,157,0.07)}
+.pl-d{color:var(--neon-d);border-color:rgba(255,209,102,0.25);background:rgba(255,209,102,0.07)}
+.pl-e{color:var(--neon-e);border-color:rgba(176,111,255,0.25);background:rgba(176,111,255,0.07)}
+
+/* BAR LIST */
+.blist{display:flex;flex-direction:column;gap:8px}
+.bl-row{display:flex;align-items:center;gap:9px}
+.bl-lbl{font-size:12px;color:var(--t2);width:120px;flex-shrink:0}
+.bl-track{flex:1;height:5px;background:var(--g3);border-radius:3px;overflow:hidden}
+.bl-fill{height:100%;border-radius:3px}
+.bl-val{font-size:11px;color:var(--t3);width:50px;text-align:right;flex-shrink:0}
+
+/* ACTIVITY */
+.alog{display:flex;flex-direction:column;gap:0}
+.alog-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.alog-item:last-child{border-bottom:none}
+.a-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.a-text{font-size:12px;color:var(--t2);line-height:1.4;flex:1}
+.a-text b{color:var(--t1);font-weight:500}
+.a-time{font-size:10px;color:var(--t3);flex-shrink:0;margin-top:3px}
+
+/* AI INSIGHT CARDS */
+.aicards{display:flex;flex-direction:column;gap:8px}
+.aicard{border-radius:12px;padding:12px;border:1px solid;position:relative;overflow:hidden;transition:all 0.18s;cursor:pointer}
+.aicard::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px}
+.aicard:hover{transform:translateX(2px)}
+.aicard.ins{background:rgba(77,159,255,0.06);border-color:rgba(77,159,255,0.2)}
+.aicard.ins::before{background:linear-gradient(90deg,var(--neon-b),var(--neon-a))}
+.aicard.warn{background:rgba(255,209,102,0.06);border-color:rgba(255,209,102,0.2)}
+.aicard.warn::before{background:linear-gradient(90deg,var(--neon-d),var(--neon-c))}
+.aicard.act{background:rgba(0,245,200,0.05);border-color:rgba(0,245,200,0.2)}
+.aicard.act::before{background:linear-gradient(90deg,var(--neon-a),var(--neon-b))}
+.aicard.risk{background:rgba(255,107,157,0.06);border-color:rgba(255,107,157,0.2)}
+.aicard.risk::before{background:linear-gradient(90deg,var(--neon-c),var(--neon-e))}
+.aic-top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.aic-type{font-size:9.5px;text-transform:uppercase;letter-spacing:0.7px;font-weight:700}
+.aic-ins{color:var(--neon-b)}
+.aic-warn{color:var(--neon-d)}
+.aic-act{color:var(--neon-a)}
+.aic-risk{color:var(--neon-c)}
+.aic-body{font-size:12px;color:var(--t2);line-height:1.5}
+.aic-cta{font-size:11px;color:var(--neon-a);margin-top:5px;display:inline-block}
+
+/* SCORE BAR */
+.sbar{display:flex;align-items:center;gap:6px}
+.strack{width:54px;height:4px;background:var(--g3);border-radius:2px;overflow:hidden}
+.sfill{height:100%;border-radius:2px}
+.sf-a{background:linear-gradient(90deg,var(--neon-a),#00c89e)}
+.sf-b{background:linear-gradient(90deg,var(--neon-b),#818cf8)}
+.sf-c{background:linear-gradient(90deg,var(--neon-d),var(--neon-c))}
+.sf-d{background:linear-gradient(90deg,var(--neon-c),var(--neon-e))}
+
+/* PERSONA CARDS */
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.persona-card{background:var(--g1);border:1px solid var(--b1);border-radius:13px;padding:13px;transition:all 0.2s;cursor:default}
+.persona-card:hover{background:var(--g2);border-color:var(--b2);transform:translateY(-2px)}
+.pc-emoji{font-size:22px;margin-bottom:7px}
+.pc-name{font-size:13px;font-weight:700;margin-bottom:3px}
+.pc-desc{font-size:11px;color:var(--t3);line-height:1.4;margin-bottom:8px}
+.pc-strat{font-size:11px;color:var(--t2);padding:5px 8px;background:var(--g2);border-radius:7px;line-height:1.4}
+
+/* ROADMAP */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rm-card{border-radius:13px;padding:13px;border:1px solid var(--b1);background:var(--g1);position:relative;overflow:hidden}
+.rm-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.rm-1::before{background:var(--neon-b)}
+.rm-2::before{background:var(--neon-a)}
+.rm-3::before{background:var(--neon-d)}
+.rm-4::before{background:var(--neon-e)}
+.rm-phase{font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--t3);font-weight:600;margin-bottom:4px}
+.rm-title{font-size:13px;font-weight:700;margin-bottom:5px}
+.rm-months{font-size:11px;color:var(--t3);margin-bottom:9px}
+.rm-items{list-style:none;display:flex;flex-direction:column;gap:3px}
+.rm-items li{font-size:11px;color:var(--t2);padding:3px 0;border-top:1px solid var(--b1);display:flex;align-items:flex-start;gap:5px}
+.rm-items li::before{content:'→';font-size:10px;color:var(--t3);margin-top:1px;flex-shrink:0}
+.rm-gain{font-size:15px;font-weight:800;margin-bottom:4px}
+
+/* RUFUS CHAT */
+.chat-area{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--b2) transparent;padding-right:4px}
+.chat-area::-webkit-scrollbar{width:4px}
+.chat-area::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px}
+.av-ai{background:linear-gradient(135deg,var(--neon-a),var(--neon-b));color:#000}
+.av-user{background:linear-gradient(135deg,#4d9fff,#818cf8);color:#fff}
+.msg-bubble{max-width:82%;padding:9px 13px;border-radius:13px;font-size:12.5px;line-height:1.55}
+.bubble-ai{background:var(--g2);border:1px solid var(--b1);color:var(--t1);border-bottom-left-radius:4px}
+.bubble-user{background:rgba(77,159,255,0.15);border:1px solid rgba(77,159,255,0.25);color:var(--t1);border-bottom-right-radius:4px;text-align:right}
+.chat-input-row{display:flex;gap:8px;margin-top:4px}
+.chat-in{flex:1;background:var(--g2);border:1px solid var(--b1);border-radius:10px;padding:8px 13px;color:var(--t1);font-family:var(--font);font-size:12.5px;outline:none;transition:all 0.2s}
+.chat-in:focus{border-color:rgba(0,245,200,0.35);box-shadow:0 0 16px rgba(0,245,200,0.07)}
+.chat-send{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,var(--neon-a),#00c89e);border:none;color:#000;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;transition:all 0.18s}
+.chat-send:hover{opacity:0.9}
+.quick-prompts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.qp{font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid var(--b2);background:var(--g1);color:var(--t2);cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.qp:hover{border-color:rgba(0,245,200,0.4);color:var(--neon-a);background:rgba(0,245,200,0.05)}
+
+/* LOADING dots */
+.typing-dots{display:inline-flex;gap:3px;align-items:center;padding:4px 0}
+.typing-dots span{width:5px;height:5px;border-radius:50%;background:var(--neon-a);animation:td 1.2s ease infinite}
+.typing-dots span:nth-child(2){animation-delay:0.2s}
+.typing-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes td{0%,100%{opacity:0.3;transform:scale(0.8)}50%{opacity:1;transform:scale(1)}}
+
+/* CAMPAIGN CARDS */
+.camp-card{background:var(--g1);border:1px solid var(--b1);border-radius:13px;padding:13px;transition:all 0.18s}
+.camp-card:hover{background:var(--g2);border-color:var(--b2)}
+.camp-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.camp-sub{font-size:11px;color:var(--t3);margin-bottom:10px}
+.camp-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.camp-m{background:var(--g2);border-radius:8px;padding:7px 9px}
+.camp-m .lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.4px}
+.camp-m .val{font-size:14px;font-weight:700;margin-top:1px}
+
+/* VENDOR TABLE */
+.vendor-score{display:flex;align-items:center;gap:5px}
+.vs-ring{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:2px solid}
+.vs-high{border-color:var(--neon-a);color:var(--neon-a)}
+.vs-med{border-color:var(--neon-d);color:var(--neon-d)}
+.vs-low{border-color:var(--neon-c);color:var(--neon-c)}
+
+/* KPI section metric tiles */
+.metric-tile{background:var(--g1);border:1px solid var(--b1);border-radius:12px;padding:12px 14px}
+.mt-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.6px;color:var(--t3);font-weight:600;margin-bottom:6px}
+.mt-val{font-size:20px;font-weight:800;letter-spacing:-0.5px}
+.mt-sub{font-size:11px;color:var(--t3);margin-top:3px}
+
+.divider{height:1px;background:var(--b1);margin:4px 0}
+.mono{font-family:var(--mono)}
+
+/* Scrollable inner */
+.inner-scroll{overflow-y:auto;max-height:220px;scrollbar-width:thin;scrollbar-color:var(--b2) transparent}
+.inner-scroll::-webkit-scrollbar{width:4px}
+.inner-scroll::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="bg"><div class="bg-dot"></div></div>
+
+<div class="app">
+<!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
+<aside class="sidebar">
+  <div class="logo-area">
+    <div class="logo-row">
+      <div class="logo-gem">⚡</div>
+      <div>
+        <div class="logo-name">Nexus Commerce</div>
+        <div class="logo-tag">AI Intelligence Platform</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-status"><div class="ai-dot"></div><span class="ai-status-text">AI Engine — Live</span></div>
+
+  <div class="nav-group">Core</div>
+  <div class="nav-item active" onclick="go('dashboard',this)"><span class="nav-icon">◈</span>Executive Dashboard</div>
+  <div class="nav-item" onclick="go('revenue',this)"><span class="nav-icon">◎</span>Revenue & P&L<span class="nav-pip pip-a">Live</span></div>
+  <div class="nav-item" onclick="go('customers',this)"><span class="nav-icon">◯</span>Customer Intelligence</div>
+  <div class="nav-item" onclick="go('recommendations',this)"><span class="nav-icon">◉</span>Recommendation Engine</div>
+
+  <div class="nav-group">Commerce</div>
+  <div class="nav-item" onclick="go('marketing',this)"><span class="nav-icon">▲</span>Marketing & ROAS<span class="nav-pip pip-b">7 live</span></div>
+  <div class="nav-item" onclick="go('vendors',this)"><span class="nav-icon">⬡</span>Vendor Intelligence</div>
+  <div class="nav-item" onclick="go('inventory',this)"><span class="nav-icon">◫</span>Inventory & Supply Chain</div>
+  <div class="nav-item" onclick="go('roadmap',this)"><span class="nav-icon">◷</span>2-Year Roadmap</div>
+
+  <div class="nav-group">AI</div>
+  <div class="nav-item" onclick="go('assistant',this)"><span class="nav-icon">✦</span>Rufus AI Assistant<span class="nav-pip pip-a">New</span></div>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="u-av">SS</div>
+      <div><div class="u-name">Santanu Sarker</div><div class="u-role">Chief Analytics Officer</div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════ TOPBAR ═══════════════════════════ -->
+<header class="topbar">
+  <div class="tb-title" id="tbTitle">Executive Dashboard</div>
+  <div class="search"><span style="color:var(--t3);font-size:14px">⌕</span><input placeholder="Ask AI or search anything..." id="globalSearch" onkeydown="handleGlobalSearch(event)"/></div>
+  <button class="tb-btn">📥 Export</button>
+  <button class="tb-btn">🔔 <span style="font-size:9px;background:var(--neon-c);color:#000;border-radius:99px;padding:1px 5px;font-weight:700">5</span></button>
+  <button class="tb-btn cta" onclick="go('assistant',document.querySelector('.nav-item:nth-child(10)'))">✦ AI Copilot</button>
+</header>
+
+<!-- ═══════════════════════════ CONTENT ═══════════════════════════ -->
+<main class="content" id="mainContent">
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="sec active" id="sec-dashboard">
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">GMV</div><span class="kpi-icon">💰</span></div><div class="kpi-val c-a">₹4.8Cr</div><div class="kpi-sub"><span class="up">↑ 22.4%</span> <span>vs last month</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Gross Margin</div><span class="kpi-icon">📊</span></div><div class="kpi-val c-b">34.2%</div><div class="kpi-sub"><span class="up">↑ 3.1pts</span> <span>Y1 target: +6%</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Conversion Rate</div><span class="kpi-icon">⚡</span></div><div class="kpi-val c-d">9.8%</div><div class="kpi-sub"><span class="up">↑ 1.9pts</span> <span>target 12%</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Avg Order Value</div><span class="kpi-icon">🛒</span></div><div class="kpi-val c-e">₹3,420</div><div class="kpi-sub"><span class="up">↑ 12.3%</span> <span>vs baseline</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Marketing ROAS</div><span class="kpi-icon">📡</span></div><div class="kpi-val c-c">3.8×</div><div class="kpi-sub"><span class="up">↑ 0.7×</span> <span>target 4×</span></div></div>
+  </div>
+
+  <div class="g2">
+    <div class="glass">
+      <div class="card-hd"><span><span class="card-hd-icon">📈</span>Revenue & GMV Trend</span><span class="card-tag">6 months</span></div>
+      <div class="ch-tall"><canvas id="c-gmv" role="img" aria-label="Revenue and GMV trend over 6 months">Monthly GMV and net revenue trend data.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span><span class="card-hd-icon">🧠</span>AI Intelligence Feed</span></div>
+      <div class="aicards">
+        <div class="aicard ins"><div class="aic-top"><span>💡</span><span class="aic-type aic-ins">Insight</span></div><div class="aic-body">Electronics category ROAS 4.2× this week — 31% above fashion. Recommend shifting ₹1.2L budget from fashion to electronics.</div><span class="aic-cta">Reallocate budget →</span></div>
+        <div class="aicard warn"><div class="aic-top"><span>⚠️</span><span class="aic-type aic-warn">Alert</span></div><div class="aic-body">₹18L discount leakage detected: 2,400 customers received offers who had 90%+ buy probability without incentive.</div><span class="aic-cta">Review suppression rules →</span></div>
+        <div class="aicard act"><div class="aic-top"><span>⚡</span><span class="aic-type aic-act">Next Action</span></div><div class="aic-body">847 lapsed Gold-tier customers eligible for win-back. Predicted ₹34L revenue with personalised cashback.</div><span class="aic-cta">Launch campaign →</span></div>
+        <div class="aicard risk"><div class="aic-top"><span>🔴</span><span class="aic-type aic-risk">Risk</span></div><div class="aic-body">Vendor "TechGadgets Ltd" stockout risk for SKU-4421 within 8 days. Emergency replenishment required.</div><span class="aic-cta">Trigger replenishment →</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">◉</span>Conversion Funnel</div>
+      <div class="funnel">
+        <div class="funnel-row"><span class="f-lbl">Sessions</span><div class="f-track"><div class="f-fill" style="width:100%;background:linear-gradient(90deg,var(--neon-b),#818cf8)"></div></div><span class="f-val">2.4M</span></div>
+        <div class="funnel-row"><span class="f-lbl">Product Views</span><div class="f-track"><div class="f-fill" style="width:78%;background:linear-gradient(90deg,var(--neon-a),var(--neon-b))"></div></div><span class="f-val">1.87M</span></div>
+        <div class="funnel-row"><span class="f-lbl">Add to Cart</span><div class="f-track"><div class="f-fill" style="width:42%;background:linear-gradient(90deg,var(--neon-d),var(--neon-a))"></div></div><span class="f-val">1.01M</span></div>
+        <div class="funnel-row"><span class="f-lbl">Checkout Started</span><div class="f-track"><div class="f-fill" style="width:24%;background:linear-gradient(90deg,var(--neon-d),var(--neon-c))"></div></div><span class="f-val">576K</span></div>
+        <div class="funnel-row"><span class="f-lbl">Orders Placed</span><div class="f-track"><div class="f-fill" style="width:16%;background:linear-gradient(90deg,var(--neon-c),var(--neon-e))"></div></div><span class="f-val">235K</span></div>
+        <div class="funnel-row"><span class="f-lbl">Repeat Orders</span><div class="f-track"><div class="f-fill" style="width:10%;background:linear-gradient(90deg,var(--neon-e),var(--neon-c))"></div></div><span class="f-val">87K</span></div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">◈</span>Revenue by Category</div>
+      <div class="ch"><canvas id="c-cat" role="img" aria-label="Revenue breakdown by product category">Category revenue distribution.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">◷</span>Live Activity Feed</div>
+      <div class="alog">
+        <div class="alog-item"><div class="a-dot" style="background:var(--neon-a);animation:blink 2s ease infinite"></div><div class="a-text"><b>AI Rec Engine</b> served 14,280 product recommendations in last 5 min</div><div class="a-time">now</div></div>
+        <div class="alog-item"><div class="a-dot" style="background:var(--neon-b)"></div><div class="a-text"><b>₹42,800</b> GMV in last 10 minutes — Electronics leading</div><div class="a-time">4m</div></div>
+        <div class="alog-item"><div class="a-dot" style="background:var(--neon-d)"></div><div class="a-text"><b>Diwali campaign</b> triggered: 12K personalised push notifications sent</div><div class="a-time">11m</div></div>
+        <div class="alog-item"><div class="a-dot" style="background:var(--neon-c)"></div><div class="a-text"><b>Churn model</b> flagged 128 Gold-tier customers — retention workflow triggered</div><div class="a-time">23m</div></div>
+        <div class="alog-item"><div class="a-dot" style="background:var(--neon-e)"></div><div class="a-text"><b>Dynamic pricing</b> adjusted 340 SKUs — avg margin +1.8%</div><div class="a-time">35m</div></div>
+        <div class="alog-item"><div class="a-dot" style="background:var(--neon-a)"></div><div class="a-text"><b>Vendor "FashionHub"</b> SLA breach detected — escalation raised</div><div class="a-time">1h</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ REVENUE & P&L ══════════ -->
+<div class="sec" id="sec-revenue">
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Net Revenue</div><span class="kpi-icon">💰</span></div><div class="kpi-val c-a">₹3.9Cr</div><div class="kpi-sub"><span class="up">↑ 19.2%</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">COGS</div><span class="kpi-icon">📦</span></div><div class="kpi-val c-d">₹2.57Cr</div><div class="kpi-sub"><span>65.8% of revenue</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Gross Margin</div><span class="kpi-icon">📊</span></div><div class="kpi-val c-a">34.2%</div><div class="kpi-sub"><span class="up">↑ 3.1pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Contribution Margin</div><span class="kpi-icon">◈</span></div><div class="kpi-val c-b">18.7%</div><div class="kpi-sub"><span class="up">↑ 1.9pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Return Cost</div><span class="kpi-icon">↩️</span></div><div class="kpi-val c-c">₹24L</div><div class="kpi-sub"><span class="down">↑ 2.1%</span> <span>need AI returns model</span></div></div>
+  </div>
+
+  <div class="g2">
+    <div class="glass">
+      <div class="card-hd"><span><span class="card-hd-icon">📊</span>P&L Waterfall — Monthly</span><span class="card-tag">June 2026</span></div>
+      <div class="ch-tall"><canvas id="c-pnl" role="img" aria-label="P&L waterfall chart showing revenue breakdown">P&L waterfall showing revenue, COGS, marketing, logistics, and contribution margin.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span><span class="card-hd-icon">◎</span>Margin by Category</span></div>
+      <div class="blist" style="margin-top:4px">
+        <div class="bl-row"><span class="bl-lbl">Electronics</span><div class="bl-track"><div class="bl-fill" style="width:82%;background:linear-gradient(90deg,var(--neon-a),#00c89e)"></div></div><span class="bl-val c-a">38.4%</span></div>
+        <div class="bl-row"><span class="bl-lbl">Home & Kitchen</span><div class="bl-track"><div class="bl-fill" style="width:68%;background:linear-gradient(90deg,var(--neon-b),#818cf8)"></div></div><span class="bl-val c-b">32.1%</span></div>
+        <div class="bl-row"><span class="bl-lbl">Fashion</span><div class="bl-track"><div class="bl-fill" style="width:58%;background:linear-gradient(90deg,var(--neon-d),var(--neon-c))"></div></div><span class="bl-val c-d">28.8%</span></div>
+        <div class="bl-row"><span class="bl-lbl">Beauty</span><div class="bl-track"><div class="bl-fill" style="width:54%;background:linear-gradient(90deg,var(--neon-e),var(--neon-c))"></div></div><span class="bl-val c-e">26.2%</span></div>
+        <div class="bl-row"><span class="bl-lbl">Sports & Fitness</span><div class="bl-track"><div class="bl-fill" style="width:50%;background:linear-gradient(90deg,var(--neon-d),var(--neon-a))"></div></div><span class="bl-val c-d">24.9%</span></div>
+        <div class="bl-row"><span class="bl-lbl">Books & Media</span><div class="bl-track"><div class="bl-fill" style="width:38%;background:linear-gradient(90deg,var(--neon-b),var(--neon-a))"></div></div><span class="bl-val c-b">18.4%</span></div>
+        <div class="bl-row"><span class="bl-lbl">Grocery</span><div class="bl-track"><div class="bl-fill" style="width:28%;background:linear-gradient(90deg,var(--neon-c),var(--neon-d))"></div></div><span class="bl-val c-c">13.8%</span></div>
+      </div>
+      <div class="divider" style="margin:14px 0"></div>
+      <div class="card-hd" style="margin-bottom:10px"><span>AI Gross Margin Actions</span></div>
+      <div class="aicards" style="gap:6px">
+        <div class="aicard act" style="padding:9px"><div class="aic-body" style="font-size:11.5px">Grocery margin 13.8% — below 15% floor. Apply dynamic bundling + reduce discount depth to 8%.</div></div>
+        <div class="aicard ins" style="padding:9px"><div class="aic-body" style="font-size:11.5px">Fashion return rate 24% costing ₹8L/month. Deploy AI size & fit recommendations to reduce returns.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="glass">
+      <div class="card-hd">P&L Dimensions</div>
+      <div style="font-size:12px;">
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--t3)">Revenue</span><span class="c-a mono">₹3.92Cr</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--t3)">COGS</span><span class="c-d mono">₹2.57Cr</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--t3)">Gross Profit</span><span class="c-a mono">₹1.34Cr</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--t3)">Marketing Spend</span><span class="c-c mono">₹32L</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--t3)">Logistics Cost</span><span class="c-c mono">₹18L</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--t3)">Return Cost</span><span class="c-c mono">₹24L</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;"><span style="color:var(--t1);font-weight:600">Contribution Margin</span><span class="c-a mono" style="font-weight:700">₹73.2L</span></div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="card-hd">Revenue by Payer Segment</div>
+      <div class="ch-sm"><canvas id="c-seg" role="img" aria-label="Donut chart of revenue by customer segment">Revenue by customer segment: Premium, Budget, Impulse, Family, Seasonal.</canvas></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:11px;">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--neon-a);display:inline-block"></span>Premium 34%</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--neon-b);display:inline-block"></span>Budget 28%</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--neon-d);display:inline-block"></span>Impulse 18%</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--neon-e);display:inline-block"></span>Family 14%</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--neon-c);display:inline-block"></span>Seasonal 6%</span>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="card-hd">Financial KPIs</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="metric-tile"><div class="mt-lbl">LTV:CAC</div><div class="mt-val c-a">4.2×</div><div class="mt-sub">Target 5×</div></div>
+        <div class="metric-tile"><div class="mt-lbl">CAC</div><div class="mt-val c-b">₹820</div><div class="mt-sub">↓ ₹120</div></div>
+        <div class="metric-tile"><div class="mt-lbl">Avg LTV</div><div class="mt-val c-e">₹18,400</div><div class="mt-sub">↑ 14%</div></div>
+        <div class="metric-tile"><div class="mt-lbl">Disc. Leakage</div><div class="mt-val c-c">₹18L</div><div class="mt-sub">Needs fix</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ CUSTOMERS ══════════ -->
+<div class="sec" id="sec-customers">
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Active Customers</div><span class="kpi-icon">👤</span></div><div class="kpi-val c-a">1.24M</div><div class="kpi-sub"><span class="up">↑ 18.4%</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Repeat Rate</div><span class="kpi-icon">🔁</span></div><div class="kpi-val c-b">38.2%</div><div class="kpi-sub"><span class="up">↑ 6.1pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Churn Rate</div><span class="kpi-icon">📉</span></div><div class="kpi-val c-c">8.4%</div><div class="kpi-sub"><span class="up">↓ 1.2pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">NPS</div><span class="kpi-icon">⭐</span></div><div class="kpi-val c-d">68</div><div class="kpi-sub"><span class="up">↑ 5pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Avg CLV</div><span class="kpi-icon">💎</span></div><div class="kpi-val c-e">₹18.4K</div><div class="kpi-sub"><span class="up">↑ 14%</span></div></div>
+  </div>
+
+  <div class="glass" style="margin-bottom:0">
+    <div class="card-hd"><span><span class="card-hd-icon">👥</span>Customer Persona Framework</span><span class="card-tag">AI-Classified · 6 Personas</span></div>
+    <div class="persona-grid">
+      <div class="persona-card"><div class="pc-emoji">💰</div><div class="pc-name">Budget Buyer</div><div class="pc-desc">Price-sensitive, high comparison, waits for deals. 28% of base.</div><div class="pc-strat">Strategy: Targeted discounts with margin guardrails. Coupons, cashback, bundles.</div></div>
+      <div class="persona-card"><div class="pc-emoji">💎</div><div class="pc-name">Premium Buyer</div><div class="pc-desc">Brand-focused, high AOV, low discount sensitivity. 34% of GMV.</div><div class="pc-strat">Strategy: VIP launches, early access, personalised premium recs.</div></div>
+      <div class="persona-card"><div class="pc-emoji">⚡</div><div class="pc-name">Impulse Buyer</div><div class="pc-desc">Short sessions, fast checkout, trend-driven. High flash-sale response.</div><div class="pc-strat">Strategy: Flash nudges, urgency signals, limited-time offers.</div></div>
+      <div class="persona-card"><div class="pc-emoji">👨‍👩‍👧</div><div class="pc-name">Family Shopper</div><div class="pc-desc">Repeat monthly baskets, multi-category, subscription candidate.</div><div class="pc-strat">Strategy: Subscription savings, reorder reminders, family bundles.</div></div>
+      <div class="persona-card"><div class="pc-emoji">🎁</div><div class="pc-name">Seasonal Buyer</div><div class="pc-desc">Festival/event-driven purchases. Peaks at Diwali, Christmas.</div><div class="pc-strat">Strategy: Pre-season targeting, gifting bundles, early bird access.</div></div>
+      <div class="persona-card"><div class="pc-emoji">😴</div><div class="pc-name">Lapsed Customer</div><div class="pc-desc">No purchase in 90+ days. 847 at risk — high win-back potential.</div><div class="pc-strat">Strategy: Win-back campaigns, personalised cashback, reactivation coupons.</div></div>
+    </div>
+  </div>
+
+  <div class="g2e">
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">📈</span>CLV Distribution by Tier</div>
+      <div class="ch"><canvas id="c-clv" role="img" aria-label="Customer lifetime value distribution across loyalty tiers">CLV by loyalty tier: Bronze, Silver, Gold, Platinum.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">🎯</span>Loyalty Tier Breakdown</div>
+      <table class="dtable">
+        <thead><tr><th>Tier</th><th>Customers</th><th>Avg CLV</th><th>Churn Risk</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;color:var(--neon-e)">Platinum</td><td>12,400</td><td class="c-a">₹84K</td><td style="color:var(--neon-a)">4.2%</td><td><span class="pill pl-a">Healthy</span></td></tr>
+          <tr><td style="font-weight:600;color:var(--neon-d)">Gold</td><td>84,200</td><td class="c-b">₹28K</td><td style="color:var(--neon-a)">8.1%</td><td><span class="pill pl-a">Healthy</span></td></tr>
+          <tr><td style="font-weight:600">Silver</td><td>240,000</td><td class="c-d">₹9.4K</td><td style="color:var(--neon-d)">14.3%</td><td><span class="pill pl-d">Watch</span></td></tr>
+          <tr><td style="font-weight:600">Bronze</td><td>900,000</td><td class="c-t2">₹2.1K</td><td style="color:var(--neon-c)">22.8%</td><td><span class="pill pl-c">At Risk</span></td></tr>
+        </tbody>
+      </table>
+      <div class="aicard act" style="padding:10px;margin-top:12px"><div class="aic-body" style="font-size:11.5px">AI Loyalty Action: 847 Gold customers predicted to lapse in 30 days. Deploy personalised early-access email + 8% cashback. Predicted save rate: 62%.</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ RECOMMENDATIONS ══════════ -->
+<div class="sec" id="sec-recommendations">
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Rec CTR</div><span class="kpi-icon">🎯</span></div><div class="kpi-val c-a">14.8%</div><div class="kpi-sub"><span class="up">↑ 3.2pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Attach Rate</div><span class="kpi-icon">🔗</span></div><div class="kpi-val c-b">22.4%</div><div class="kpi-sub"><span class="up">↑ 4.1pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Rec Revenue</div><span class="kpi-icon">💡</span></div><div class="kpi-val c-e">₹1.2Cr</div><div class="kpi-sub"><span>31% of total GMV</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Margin Lift</div><span class="kpi-icon">📊</span></div><div class="kpi-val c-a">+2.8%</div><div class="kpi-sub"><span class="up">Margin-aware recs</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Conv. Lift</div><span class="kpi-icon">⚡</span></div><div class="kpi-val c-d">+18.4%</div><div class="kpi-sub"><span>vs non-personalised</span></div></div>
+  </div>
+
+  <div class="g2">
+    <div class="glass">
+      <div class="card-hd"><span><span class="card-hd-icon">🔁</span>Recommendation Type Performance</span></div>
+      <div class="ch-tall"><canvas id="c-rec" role="img" aria-label="Bar chart of recommendation types by conversion and revenue">Recommendation performance by type.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span><span class="card-hd-icon">🛒</span>Top Product Affinity Pairs</span></div>
+      <table class="dtable">
+        <thead><tr><th>Trigger Product</th><th>Recommended</th><th>Attach %</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><td>📱 Smartphone</td><td>Case + Charger + Earbuds</td><td class="c-a">42.8%</td><td class="c-a">+34%</td></tr>
+          <tr><td>☕ Coffee Machine</td><td>Beans + Filters + Kit</td><td class="c-b">38.1%</td><td class="c-b">+28%</td></tr>
+          <tr><td>💻 Laptop</td><td>Mouse + Keyboard + Monitor</td><td class="c-a">34.2%</td><td class="c-a">+41%</td></tr>
+          <tr><td>👟 Running Shoes</td><td>Socks + Tracker + Bottle</td><td class="c-d">28.4%</td><td class="c-d">+22%</td></tr>
+          <tr><td>🍼 Baby Stroller</td><td>Diapers + Wipes + Bottle</td><td class="c-e">24.6%</td><td class="c-b">+18%</td></tr>
+          <tr><td>📸 DSLR Camera</td><td>Memory Card + Tripod + Bag</td><td class="c-b">22.1%</td><td class="c-a">+38%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="glass">
+      <div class="card-hd">Rec Engine Types</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;justify-content:space-between;padding:7px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">🛍️ Frequently Bought Together</span><span class="c-a" style="font-size:12px;font-weight:600">CTR 18.4%</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">⬆️ Premium Upsell</span><span class="c-b" style="font-size:12px;font-weight:600">CTR 12.8%</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">🔄 Substitute Product</span><span class="c-d" style="font-size:12px;font-weight:600">Recovery 74%</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">🎯 Persona-Based</span><span class="c-e" style="font-size:12px;font-weight:600">Conv +24%</span></div>
+        <div style="display:flex;justify-content:space-between;padding:7px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">📦 Next Best Product</span><span class="c-a" style="font-size:12px;font-weight:600">Repeat +19%</span></div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="card-hd">Model Health</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="metric-tile"><div class="mt-lbl">Precision</div><div class="mt-val c-a">87.4%</div></div>
+        <div class="metric-tile"><div class="mt-lbl">Recall</div><div class="mt-val c-b">82.1%</div></div>
+        <div class="metric-tile"><div class="mt-lbl">Latency</div><div class="mt-val c-d">&lt;42ms</div></div>
+        <div class="metric-tile"><div class="mt-lbl">Drift</div><div class="mt-val c-a">None</div></div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="card-hd">Pricing Guardrails Active</div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;gap:8px;align-items:center"><span class="pill pl-a">✓ Active</span><span style="color:var(--t2)">Min gross margin floor (15%)</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="pill pl-a">✓ Active</span><span style="color:var(--t2)">Brand MAP compliance</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="pill pl-a">✓ Active</span><span style="color:var(--t2)">Discount suppression (high-prob buyers)</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="pill pl-d">Partial</span><span style="color:var(--t2)">Fairness — price personalisation</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="pill pl-a">✓ Active</span><span style="color:var(--t2)">Inventory markdown triggers</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="pill pl-b">Monitor</span><span style="color:var(--t2)">Competitor price parity check</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MARKETING ══════════ -->
+<div class="sec" id="sec-marketing">
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Total Spend</div><span class="kpi-icon">📡</span></div><div class="kpi-val c-d">₹32L</div><div class="kpi-sub"><span>This month</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Overall ROAS</div><span class="kpi-icon">⚡</span></div><div class="kpi-val c-a">3.8×</div><div class="kpi-sub"><span class="up">↑ 0.7×</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Incremental Rev.</div><span class="kpi-icon">💰</span></div><div class="kpi-val c-b">₹1.22Cr</div><div class="kpi-sub"><span class="up">↑ 28%</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Disc. Saved (AI)</div><span class="kpi-icon">🎯</span></div><div class="kpi-val c-a">₹18L</div><div class="kpi-sub"><span>Suppression model</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Active Campaigns</div><span class="kpi-icon">◉</span></div><div class="kpi-val c-e">7</div><div class="kpi-sub"><span>Across 4 channels</span></div></div>
+  </div>
+
+  <div class="g2">
+    <div class="glass">
+      <div class="card-hd"><span><span class="card-hd-icon">📊</span>Channel ROAS Comparison</span></div>
+      <div class="ch-tall"><canvas id="c-roas" role="img" aria-label="Bar chart of ROAS by marketing channel">ROAS comparison across marketing channels.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span><span class="card-hd-icon">🎯</span>Campaign Performance</span></div>
+      <div style="display:flex;flex-direction:column;gap:9px" class="inner-scroll">
+        <div class="camp-card">
+          <div class="camp-title">🎆 Diwali Electronics Blitz</div>
+          <div class="camp-sub">Google Search + Meta · ₹8L budget</div>
+          <div class="camp-metrics">
+            <div class="camp-m"><div class="lbl">ROAS</div><div class="val c-a">4.8×</div></div>
+            <div class="camp-m"><div class="lbl">CTR</div><div class="val c-b">6.4%</div></div>
+            <div class="camp-m"><div class="lbl">Revenue</div><div class="val c-a">₹38.4L</div></div>
+            <div class="camp-m"><div class="lbl">Status</div><div class="val"><span class="pill pl-a">Live</span></div></div>
+          </div>
+        </div>
+        <div class="camp-card">
+          <div class="camp-title">👟 Sports & Fitness Push</div>
+          <div class="camp-sub">Instagram + Email · ₹4.2L budget</div>
+          <div class="camp-metrics">
+            <div class="camp-m"><div class="lbl">ROAS</div><div class="val c-b">3.2×</div></div>
+            <div class="camp-m"><div class="lbl">CTR</div><div class="val c-d">4.1%</div></div>
+            <div class="camp-m"><div class="lbl">Revenue</div><div class="val c-b">₹13.4L</div></div>
+            <div class="camp-m"><div class="lbl">Status</div><div class="val"><span class="pill pl-a">Live</span></div></div>
+          </div>
+        </div>
+        <div class="camp-card">
+          <div class="camp-title">💄 Beauty Win-Back</div>
+          <div class="camp-sub">WhatsApp + Email · ₹2L budget</div>
+          <div class="camp-metrics">
+            <div class="camp-m"><div class="lbl">ROAS</div><div class="val c-c">1.8×</div></div>
+            <div class="camp-m"><div class="lbl">CTR</div><div class="val c-c">2.1%</div></div>
+            <div class="camp-m"><div class="lbl">Revenue</div><div class="val c-c">₹3.6L</div></div>
+            <div class="camp-m"><div class="lbl">Status</div><div class="val"><span class="pill pl-c">Review</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="aicard warn" style="padding:10px;margin-top:10px"><div class="aic-top"><span>⚠️</span><span class="aic-type aic-warn">AI Alert</span></div><div class="aic-body" style="font-size:11.5px">Beauty Win-Back ROAS 1.8× below 2.5× floor. AI recommends pausing and redirecting ₹1.4L to Diwali Electronics.</div></div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="glass">
+      <div class="card-hd">Promotion Decision Logic</div>
+      <div style="font-size:11.5px;color:var(--t2);line-height:1.6">
+        <div style="padding:6px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--neon-a)">1.</span> Estimate purchase probability without discount</div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--neon-a)">2.</span> Model probability at each discount level</div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--neon-a)">3.</span> Calculate gross margin impact per level</div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--neon-a)">4.</span> Adjust for customer CLV and churn risk</div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--neon-a)">5.</span> Select lowest-cost incentive to convert</div>
+        <div style="padding:6px 0"><span style="color:var(--neon-c)">6.</span> Suppress discount if buy probability &gt;85%</div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="card-hd">Seasonal Campaign Calendar</div>
+      <div style="font-size:11.5px;display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;background:rgba(0,245,200,0.07);border:1px solid rgba(0,245,200,0.15)"><span>🎆 Diwali Sale</span><span class="pill pl-a">Live</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;background:var(--g1);border:1px solid var(--b1)"><span>🏋️ Summer Fitness</span><span class="pill pl-b">Jun 15</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;background:var(--g1);border:1px solid var(--b1)"><span>📚 Back to School</span><span class="pill pl-d">Jul 1</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;background:var(--g1);border:1px solid var(--b1)"><span>🛍️ Black Friday</span><span class="pill pl-e">Nov 28</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;background:var(--g1);border:1px solid var(--b1)"><span>🎄 Christmas Gifting</span><span class="pill pl-e">Dec 20</span></div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="card-hd">Attribution Model</div>
+      <div class="blist">
+        <div class="bl-row"><span class="bl-lbl">Google Search</span><div class="bl-track"><div class="bl-fill" style="width:78%;background:linear-gradient(90deg,var(--neon-a),#00c89e)"></div></div><span class="bl-val c-a">ROAS 5.1×</span></div>
+        <div class="bl-row"><span class="bl-lbl">Email</span><div class="bl-track"><div class="bl-fill" style="width:70%;background:linear-gradient(90deg,var(--neon-b),#818cf8)"></div></div><span class="bl-val c-b">ROAS 4.8×</span></div>
+        <div class="bl-row"><span class="bl-lbl">Push Notification</span><div class="bl-track"><div class="bl-fill" style="width:58%;background:linear-gradient(90deg,var(--neon-d),var(--neon-a))"></div></div><span class="bl-val c-d">ROAS 3.9×</span></div>
+        <div class="bl-row"><span class="bl-lbl">Meta Ads</span><div class="bl-track"><div class="bl-fill" style="width:45%;background:linear-gradient(90deg,var(--neon-e),var(--neon-c))"></div></div><span class="bl-val c-e">ROAS 3.0×</span></div>
+        <div class="bl-row"><span class="bl-lbl">Affiliate</span><div class="bl-track"><div class="bl-fill" style="width:34%;background:linear-gradient(90deg,var(--neon-c),var(--neon-d))"></div></div><span class="bl-val c-c">ROAS 2.2×</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ VENDORS ══════════ -->
+<div class="sec" id="sec-vendors">
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Active Vendors</div><span class="kpi-icon">🏭</span></div><div class="kpi-val c-b">1,284</div><div class="kpi-sub"><span>Across 8 categories</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Avg Vendor Margin</div><span class="kpi-icon">📊</span></div><div class="kpi-val c-a">28.4%</div><div class="kpi-sub"><span class="up">↑ 3.2pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">SLA Breach Rate</div><span class="kpi-icon">⚠️</span></div><div class="kpi-val c-d">4.8%</div><div class="kpi-sub"><span class="down">↑ 1.1pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Return Rate</div><span class="kpi-icon">↩️</span></div><div class="kpi-val c-c">12.4%</div><div class="kpi-sub"><span>Avg across vendors</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">AI Flagged Risk</div><span class="kpi-icon">🔴</span></div><div class="kpi-val c-c">23</div><div class="kpi-sub"><span>Need action</span></div></div>
+  </div>
+
+  <div class="glass">
+    <div class="card-hd"><span><span class="card-hd-icon">⬡</span>Vendor Scorecard (AI-Scored)</span><span class="card-tag">30% Margin · 20% SLA · 20% Quality · 15% Returns · 15% Availability</span></div>
+    <table class="dtable">
+      <thead><tr><th>Vendor</th><th>Category</th><th>Score</th><th>Margin</th><th>SLA</th><th>Quality</th><th>Returns</th><th>AI Recommendation</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600">TechGadgets Ltd</td><td style="font-size:11px">Electronics</td><td><div class="vendor-score"><div class="vs-ring vs-high">91</div></div></td><td class="c-a">38.4%</td><td class="c-a">98.2%</td><td><span class="pill pl-a">4.8★</span></td><td class="c-a">4.2%</td><td><span class="pill pl-a">Preferred</span></td></tr>
+        <tr><td style="font-weight:600">FashionHub</td><td style="font-size:11px">Fashion</td><td><div class="vendor-score"><div class="vs-ring vs-med">68</div></div></td><td class="c-d">24.1%</td><td class="c-c">82.4%</td><td><span class="pill pl-d">3.9★</span></td><td class="c-c">28.4%</td><td><span class="pill pl-c">Review SLA</span></td></tr>
+        <tr><td style="font-weight:600">HomeEssentials</td><td style="font-size:11px">Home & Kitchen</td><td><div class="vendor-score"><div class="vs-ring vs-high">84</div></div></td><td class="c-b">32.8%</td><td class="c-a">94.1%</td><td><span class="pill pl-b">4.6★</span></td><td class="c-b">8.1%</td><td><span class="pill pl-a">Preferred</span></td></tr>
+        <tr><td style="font-weight:600">BeautyBrands Co</td><td style="font-size:11px">Beauty</td><td><div class="vendor-score"><div class="vs-ring vs-med">74</div></div></td><td class="c-b">29.2%</td><td class="c-d">88.4%</td><td><span class="pill pl-d">4.2★</span></td><td class="c-d">14.8%</td><td><span class="pill pl-d">Negotiate margin</span></td></tr>
+        <tr><td style="font-weight:600">QuickDeliver</td><td style="font-size:11px">Multi-category</td><td><div class="vendor-score"><div class="vs-ring vs-low">52</div></div></td><td class="c-c">18.4%</td><td class="c-c">74.2%</td><td><span class="pill pl-c">3.2★</span></td><td class="c-c">22.1%</td><td><span class="pill pl-c">Downgrade risk</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g2e">
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">📊</span>Vendor Margin Distribution</div>
+      <div class="ch"><canvas id="c-vendor" role="img" aria-label="Bar chart of vendor margins by category">Vendor margin by category.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">🔴</span>AI Vendor Risk Flags</div>
+      <div class="aicards" style="gap:7px">
+        <div class="aicard risk" style="padding:10px"><div class="aic-top"><span>🔴</span><span class="aic-type aic-risk">Stockout Risk</span></div><div class="aic-body" style="font-size:11.5px">TechGadgets Ltd: SKU-4421 (DSLR) predicted stockout in 8 days. Current stock 240 units, daily burn 31 units. Trigger emergency PO.</div></div>
+        <div class="aicard warn" style="padding:10px"><div class="aic-top"><span>⚠️</span><span class="aic-type aic-warn">SLA Breach</span></div><div class="aic-body" style="font-size:11.5px">FashionHub SLA down to 82.4% (threshold: 90%). 3rd consecutive week. Recommend SLA penalty clause activation and dual-sourcing.</div></div>
+        <div class="aicard ins" style="padding:10px"><div class="aic-top"><span>💡</span><span class="aic-type aic-ins">Opportunity</span></div><div class="aic-body" style="font-size:11.5px">HomeEssentials margin 32.8% and high growth trajectory. Renegotiate Q3 contract for ₹1.2Cr annual commitment — potential further 3% margin.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ INVENTORY ══════════ -->
+<div class="sec" id="sec-inventory">
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Stockout Rate</div><span class="kpi-icon">📦</span></div><div class="kpi-val c-c">2.4%</div><div class="kpi-sub"><span class="down">High risk: 8 SKUs</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Overstock Value</div><span class="kpi-icon">⚠️</span></div><div class="kpi-val c-d">₹42L</div><div class="kpi-sub"><span>AI markdown recommended</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Inventory Turnover</div><span class="kpi-icon">🔄</span></div><div class="kpi-val c-b">8.4×</div><div class="kpi-sub"><span class="up">↑ 1.2×</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Sell-Through Rate</div><span class="kpi-icon">✅</span></div><div class="kpi-val c-a">84.2%</div><div class="kpi-sub"><span class="up">↑ 6.1pts</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Forecast Accuracy</div><span class="kpi-icon">🎯</span></div><div class="kpi-val c-a">91.4%</div><div class="kpi-sub"><span>Demand AI model</span></div></div>
+  </div>
+  <div class="g2">
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">📈</span>Demand Forecast vs Actual</div>
+      <div class="ch-tall"><canvas id="c-inv" role="img" aria-label="Line chart comparing demand forecast vs actual inventory consumption">Demand forecast vs actual by category over 8 weeks.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">⚡</span>AI Inventory Actions</div>
+      <div class="aicards" style="gap:8px">
+        <div class="aicard risk" style="padding:11px"><div class="aic-top"><span>🔴</span><span class="aic-type aic-risk">Critical — 8 SKUs</span></div><div class="aic-body">DSLR Camera, Gaming Console, Air Fryer, Blender Pro, Running Shoes (EU40), Winter Jacket, Skincare Bundle, Coffee Machine predicted to stock out within 10 days. Trigger replenishment POs immediately.</div><span class="aic-cta">Generate POs →</span></div>
+        <div class="aicard warn" style="padding:11px"><div class="aic-top"><span>⚠️</span><span class="aic-type aic-warn">Overstock — 34 SKUs</span></div><div class="aic-body">₹42L in aging stock (60+ days). Recommend 12–18% markdown on 18 slow-movers. AI predicts 84% sell-through within 21 days with targeted promotions.</div><span class="aic-cta">Plan markdown →</span></div>
+        <div class="aicard act" style="padding:11px"><div class="aic-top"><span>⚡</span><span class="aic-type aic-act">Seasonal Forecast</span></div><div class="aic-body">Diwali: +340% demand spike predicted for Electronics next 18 days. Pre-position 14 SKUs across 3 warehouses. Budget ₹8Cr inventory pre-buy.</div><span class="aic-cta">Review forecast →</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ROADMAP ══════════ -->
+<div class="sec" id="sec-roadmap">
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Y1 Rev Target</div><span class="kpi-icon">🎯</span></div><div class="kpi-val c-a">+20%</div><div class="kpi-sub"><span>On track</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Y2 Rev Target</div><span class="kpi-icon">🚀</span></div><div class="kpi-val c-b">+40%</div><div class="kpi-sub"><span>Planning phase</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Gross Margin Y2</div><span class="kpi-icon">📊</span></div><div class="kpi-val c-d">+15%</div><div class="kpi-sub"><span>Dynamic pricing AI</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">ROAS Y2 Target</div><span class="kpi-icon">⚡</span></div><div class="kpi-val c-a">+50%</div><div class="kpi-sub"><span>Semi-autonomous</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Return Rate Y2</div><span class="kpi-icon">↩️</span></div><div class="kpi-val c-b">-25%</div><div class="kpi-sub"><span>AI fit & fraud</span></div></div>
+  </div>
+  <div class="glass">
+    <div class="card-hd"><span><span class="card-hd-icon">◷</span>2-Year AI Implementation Roadmap</span></div>
+    <div class="roadmap">
+      <div class="rm-card rm-1">
+        <div class="rm-phase">Phase 1</div>
+        <div class="rm-title c-b">Foundation</div>
+        <div class="rm-months">Months 0–6</div>
+        <div class="rm-gain c-b">+15% Rev</div>
+        <ul class="rm-items">
+          <li>Data lakehouse & pipelines</li>
+          <li>Customer 360 profile</li>
+          <li>Product master data</li>
+          <li>Vendor database</li>
+          <li>Revenue & P&L dashboard</li>
+          <li>Governance framework</li>
+        </ul>
+      </div>
+      <div class="rm-card rm-2">
+        <div class="rm-phase">Phase 2</div>
+        <div class="rm-title c-a">Recommendations</div>
+        <div class="rm-months">Months 6–12</div>
+        <div class="rm-gain c-a">+25% Conv</div>
+        <ul class="rm-items">
+          <li>Persona engine (6 types)</li>
+          <li>Recommendation APIs</li>
+          <li>Bundling & next-best-product</li>
+          <li>Churn prediction model</li>
+          <li>Loyalty personalisation</li>
+          <li>CLV & basket analysis</li>
+        </ul>
+      </div>
+      <div class="rm-card rm-3">
+        <div class="rm-phase">Phase 3</div>
+        <div class="rm-title c-d">Marketing & Pricing AI</div>
+        <div class="rm-months">Months 12–18</div>
+        <div class="rm-gain c-d">+30% ROAS</div>
+        <ul class="rm-items">
+          <li>Campaign optimizer</li>
+          <li>Offer optimizer (margin-safe)</li>
+          <li>Dynamic pricing engine</li>
+          <li>Affiliate intelligence</li>
+          <li>Vendor scorecards</li>
+          <li>Profitability analytics</li>
+        </ul>
+      </div>
+      <div class="rm-card rm-4">
+        <div class="rm-phase">Phase 4</div>
+        <div class="rm-title c-e">Autonomous Intelligence</div>
+        <div class="rm-months">Months 18–24</div>
+        <div class="rm-gain c-e">+40% GMV</div>
+        <ul class="rm-items">
+          <li>Rufus AI Shopping Assistant</li>
+          <li>Executive copilot</li>
+          <li>Autonomous recommendations</li>
+          <li>Anomaly detection</li>
+          <li>Growth simulation engine</li>
+          <li>Semi-auto budget allocation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">📊</span>Growth Trajectory</div>
+      <div class="ch-tall"><canvas id="c-roadmap" role="img" aria-label="Line chart showing 2-year growth trajectory by metric">2-year growth trajectory across revenue, margin, and ROAS.</canvas></div>
+    </div>
+    <div class="glass">
+      <div class="card-hd"><span class="card-hd-icon">🏆</span>Target KPIs by Year</div>
+      <table class="dtable">
+        <thead><tr><th>Metric</th><th>Baseline</th><th>Year 1</th><th>Year 2</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue Growth</td><td class="c-t2">Base</td><td class="c-a">+15–20%</td><td class="c-a">+25–40%</td></tr>
+          <tr><td>Avg Order Value</td><td class="c-t2">₹3,040</td><td class="c-b">+10–15%</td><td class="c-b">+20–30%</td></tr>
+          <tr><td>Repeat Purchase Rate</td><td class="c-t2">24%</td><td class="c-a">38–42%</td><td class="c-a">54–64%</td></tr>
+          <tr><td>Conversion Rate</td><td class="c-t2">6.2%</td><td class="c-d">8–12%</td><td class="c-d">15–25%</td></tr>
+          <tr><td>Gross Margin Δ</td><td class="c-t2">31.1%</td><td class="c-a">+3–6%</td><td class="c-a">+8–15%</td></tr>
+          <tr><td>Marketing ROAS</td><td class="c-t2">2.4×</td><td class="c-b">+15–25%</td><td class="c-b">+30–50%</td></tr>
+          <tr><td>Return Cost</td><td class="c-t2">₹32L</td><td class="c-a">-5–10%</td><td class="c-a">-15–25%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ AI ASSISTANT ══════════ -->
+<div class="sec" id="sec-assistant">
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Queries Today</div><span class="kpi-icon">✦</span></div><div class="kpi-val c-a">2,841</div><div class="kpi-sub"><span class="up">↑ 34%</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Resolution Rate</div><span class="kpi-icon">✅</span></div><div class="kpi-val c-b">91.4%</div><div class="kpi-sub"><span class="up">↑ 3.2%</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Conv. from Chat</div><span class="kpi-icon">🛒</span></div><div class="kpi-val c-a">18.2%</div><div class="kpi-sub"><span>vs 9.8% avg</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Hallucination Rate</div><span class="kpi-icon">🛡️</span></div><div class="kpi-val c-a">0.3%</div><div class="kpi-sub"><span>RAG-grounded</span></div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-lbl">Avg Response</div><span class="kpi-icon">⚡</span></div><div class="kpi-val c-d">480ms</div><div class="kpi-sub"><span>P95 latency</span></div></div>
+  </div>
+
+  <div class="g2">
+    <div class="glass" style="display:flex;flex-direction:column">
+      <div class="card-hd"><span><span style="color:var(--neon-a)">✦</span> Rufus AI — Commerce Assistant</span><span class="card-tag">RAG-Grounded · Live</span></div>
+      <div class="quick-prompts">
+        <div class="qp" onclick="sendQ(this)">Best laptop under ₹80K for coding</div>
+        <div class="qp" onclick="sendQ(this)">Compare iPhone 16 vs Samsung S25</div>
+        <div class="qp" onclick="sendQ(this)">What to buy for home workout?</div>
+        <div class="qp" onclick="sendQ(this)">Accessories for a new DSLR camera</div>
+        <div class="qp" onclick="sendQ(this)">Review summary: Sony WH-1000XM5</div>
+      </div>
+      <div class="chat-area" id="chatArea">
+        <div class="msg">
+          <div class="msg-av av-ai">✦</div>
+          <div class="msg-bubble bubble-ai">Hello! I'm Rufus, your AI commerce assistant. I can help you discover products, compare options, find the best deals, understand reviews, and personalise your shopping experience.<br><br>What are you looking for today?</div>
+        </div>
+      </div>
+      <div class="chat-input-row" style="margin-top:12px">
+        <input class="chat-in" id="chatInput" placeholder="Ask me anything about products, deals, or recommendations..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+        <button class="chat-send" onclick="sendMsg()">Send ↗</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="glass">
+        <div class="card-hd"><span class="card-hd-icon">🧠</span>RAG Knowledge Sources</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">📦 Product Catalog</span><span class="pill pl-a">4.2M SKUs</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">⭐ Reviews & Ratings</span><span class="pill pl-b">28M reviews</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">📋 Policies & FAQs</span><span class="pill pl-d">Up to date</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">🔗 Knowledge Graph</span><span class="pill pl-e">1.8M nodes</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-radius:9px;background:var(--g2);border:1px solid var(--b1)"><span style="font-size:12px">🎯 Recommendation APIs</span><span class="pill pl-a">Live</span></div>
+        </div>
+      </div>
+      <div class="glass">
+        <div class="card-hd"><span class="card-hd-icon">📊</span>Top Query Intents Today</div>
+        <div class="blist">
+          <div class="bl-row"><span class="bl-lbl">Product Discovery</span><div class="bl-track"><div class="bl-fill" style="width:82%;background:linear-gradient(90deg,var(--neon-a),#00c89e)"></div></div><span class="bl-val">34%</span></div>
+          <div class="bl-row"><span class="bl-lbl">Comparison</span><div class="bl-track"><div class="bl-fill" style="width:68%;background:linear-gradient(90deg,var(--neon-b),#818cf8)"></div></div><span class="bl-val">28%</span></div>
+          <div class="bl-row"><span class="bl-lbl">Review Summary</span><div class="bl-track"><div class="bl-fill" style="width:42%;background:linear-gradient(90deg,var(--neon-d),var(--neon-a))"></div></div><span class="bl-val">17%</span></div>
+          <div class="bl-row"><span class="bl-lbl">Accessories/Cross-sell</span><div class="bl-track"><div class="bl-fill" style="width:32%;background:linear-gradient(90deg,var(--neon-e),var(--neon-c))"></div></div><span class="bl-val">13%</span></div>
+          <div class="bl-row"><span class="bl-lbl">Post-purchase Support</span><div class="bl-track"><div class="bl-fill" style="width:20%;background:linear-gradient(90deg,var(--neon-c),var(--neon-d))"></div></div><span class="bl-val">8%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ── NAVIGATION ──
+const TITLES={dashboard:'Executive Dashboard',revenue:'Revenue & P&L Intelligence',customers:'Customer Intelligence',recommendations:'Recommendation Engine',marketing:'Marketing & ROAS Intelligence',vendors:'Vendor Intelligence',inventory:'Inventory & Supply Chain',roadmap:'2-Year AI Roadmap',assistant:'Rufus AI Shopping Assistant'};
+const BUILT={};
+function go(name,el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+name).classList.add('active');
+  if(el)el.classList.add('active');
+  document.getElementById('tbTitle').textContent=TITLES[name]||name;
+  if(!BUILT[name]){BUILT[name]=true;buildCharts(name);}
+}
+
+// ── CHART HELPERS ──
+const GL={color:'rgba(255,255,255,0.05)'};
+const TK={color:'rgba(255,255,255,0.3)',font:{size:11}};
+const TKS={color:'rgba(255,255,255,0.3)',font:{size:10}};
+function mkLine(id,labels,datasets){
+  const c=document.getElementById(id);if(!c)return;
+  new Chart(c,{type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{...TK,maxTicksLimit:8},grid:{color:'rgba(255,255,255,0.04)'}},y:{ticks:TK,grid:GL,beginAtZero:false}}}});
+}
+function mkBar(id,labels,datasets,opts={}){
+  const c=document.getElementById(id);if(!c)return;
+  new Chart(c,{type:'bar',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},...(opts.legend||{})},scales:{x:{ticks:{...TKS,...(opts.xt||{})},grid:{display:false}},y:{ticks:{...TK,...(opts.yt||{})},grid:GL,beginAtZero:true}}}});
+}
+
+function buildCharts(sec){
+  const M=['Jan','Feb','Mar','Apr','May','Jun'];
+  const W=['W1','W2','W3','W4','W5','W6','W7','W8'];
+  if(sec==='dashboard'||sec==='_init'){
+    mkLine('c-gmv',M,[
+      {label:'GMV',data:[3.2,3.5,3.8,4.1,4.4,4.8],borderColor:'#00f5c8',backgroundColor:'rgba(0,245,200,0.06)',fill:true,tension:0.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#00f5c8'},
+      {label:'Net Revenue',data:[2.6,2.8,3.1,3.3,3.6,3.9],borderColor:'#4d9fff',backgroundColor:'rgba(77,159,255,0.05)',fill:true,tension:0.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#4d9fff'}
+    ]);
+    new Chart(document.getElementById('c-cat'),{type:'doughnut',data:{labels:['Electronics','Home & Kitchen','Fashion','Beauty','Sports','Books','Grocery'],datasets:[{data:[32,18,22,12,8,4,4],backgroundColor:['#00f5c8','#4d9fff','#ff6b9d','#b06fff','#ffd166','#00c89e','rgba(255,255,255,0.15)'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}}}});
+  }
+  if(sec==='revenue'){
+    new Chart(document.getElementById('c-pnl'),{type:'bar',data:{labels:['Revenue','COGS','Gross Profit','Mktg Spend','Logistics','Returns','Contrib. Margin'],datasets:[{data:[392,257,135,32,18,24,73.2],backgroundColor:['rgba(0,245,200,0.7)','rgba(255,107,157,0.6)','rgba(0,245,200,0.5)','rgba(255,107,157,0.5)','rgba(255,107,157,0.4)','rgba(255,107,157,0.4)','rgba(0,245,200,0.8)'],borderWidth:0,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{...TKS,maxRotation:30},grid:{display:false}},y:{ticks:{...TK,callback:v=>'₹'+v+'L'},grid:GL,beginAtZero:true}}}});
+    new Chart(document.getElementById('c-seg'),{type:'doughnut',data:{labels:['Premium','Budget','Impulse','Family','Seasonal'],datasets:[{data:[34,28,18,14,6],backgroundColor:['#00f5c8','#4d9fff','#ffd166','#b06fff','#ff6b9d'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false}}}});
+  }
+  if(sec==='customers'){
+    new Chart(document.getElementById('c-clv'),{type:'bar',data:{labels:['Bronze','Silver','Gold','Platinum'],datasets:[{label:'Avg CLV (₹)',data:[2100,9400,28000,84000],backgroundColor:['rgba(77,159,255,0.5)','rgba(0,245,200,0.5)','rgba(255,209,102,0.6)','rgba(176,111,255,0.7)'],borderWidth:0,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:TK,grid:{display:false}},y:{ticks:{...TK,callback:v=>'₹'+v.toLocaleString()},grid:GL,beginAtZero:true}}}});
+  }
+  if(sec==='recommendations'){
+    mkBar('c-rec',['Freq. Bought Together','Premium Upsell','Persona-Based','Next Best Prod','Substitute','Complementary'],
+      [{data:[18.4,12.8,16.2,14.1,11.2,9.8],backgroundColor:['rgba(0,245,200,0.7)','rgba(77,159,255,0.7)','rgba(176,111,255,0.7)','rgba(255,209,102,0.7)','rgba(255,107,157,0.6)','rgba(0,245,200,0.4)'],borderWidth:0,borderRadius:4}],
+      {xt:{maxRotation:25},yt:{callback:v=>v+'%'}});
+  }
+  if(sec==='marketing'){
+    mkBar('c-roas',['Google Search','Email','Push Notif','Meta Ads','Affiliates','WhatsApp','Influencer'],
+      [{data:[5.1,4.8,3.9,3.0,2.2,3.4,2.8],backgroundColor:['rgba(0,245,200,0.7)','rgba(77,159,255,0.7)','rgba(255,209,102,0.6)','rgba(176,111,255,0.6)','rgba(255,107,157,0.5)','rgba(0,200,158,0.6)','rgba(77,159,255,0.4)'],borderWidth:0,borderRadius:4}],
+      {xt:{maxRotation:25},yt:{callback:v=>v+'×'}});
+  }
+  if(sec==='vendors'){
+    mkBar('c-vendor',['Electronics','Home','Fashion','Beauty','Sports','Books','Grocery'],
+      [{data:[38.4,32.8,24.1,29.2,26.8,18.4,13.8],backgroundColor:['rgba(0,245,200,0.7)','rgba(77,159,255,0.65)','rgba(255,107,157,0.6)','rgba(176,111,255,0.6)','rgba(255,209,102,0.6)','rgba(77,159,255,0.4)','rgba(255,107,157,0.4)'],borderWidth:0,borderRadius:4}],
+      {xt:{},yt:{callback:v=>v+'%'}});
+  }
+  if(sec==='inventory'){
+    mkLine('c-inv',W,[
+      {label:'Forecast',data:[420,440,460,490,510,540,560,580],borderColor:'#4d9fff',borderDash:[5,3],tension:0.4,borderWidth:1.5,pointRadius:2,pointBackgroundColor:'#4d9fff',fill:false},
+      {label:'Actual',data:[410,452,448,501,488,562,543,574],borderColor:'#00f5c8',backgroundColor:'rgba(0,245,200,0.06)',fill:true,tension:0.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#00f5c8'}
+    ]);
+  }
+  if(sec==='roadmap'){
+    mkLine('c-roadmap',['M0','M3','M6','M9','M12','M15','M18','M21','M24'],[
+      {label:'Revenue Index',data:[100,108,118,130,142,158,175,196,220],borderColor:'#00f5c8',tension:0.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#00f5c8',fill:false},
+      {label:'Gross Margin',data:[31,32,33,34.5,36,38,40,43,46],borderColor:'#4d9fff',tension:0.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#4d9fff',fill:false},
+      {label:'ROAS Index',data:[2.4,2.6,2.9,3.2,3.5,3.8,4.1,4.5,4.8],borderColor:'#ffd166',tension:0.4,borderWidth:2,borderDash:[4,3],pointRadius:3,pointBackgroundColor:'#ffd166',fill:false}
+    ]);
+  }
+}
+
+// ── AI ASSISTANT ──
+const RESPONSES={
+  'best laptop under ₹80k for coding':"Based on 4.2M catalog products and 28M customer reviews, here are the **top 3 laptops under ₹80,000 for coding**:\n\n1. **MacBook Air M2 (8GB/256GB)** — ₹79,900 · 4.9★ · Best-in-class performance for Python/JS\n2. **Dell XPS 13 (i5/16GB)** — ₹74,499 · 4.7★ · Premium build, excellent Linux support\n3. **ASUS ROG Zephyrus G14** — ₹78,999 · 4.6★ · Best for ML/heavy compilation\n\n💡 *AI recommends pairing with a **Logitech MX Keys keyboard** (42% attach rate) for +₹4,200 AOV uplift.*",
+  'compare iphone 16 vs samsung s25':"**iPhone 16 vs Samsung Galaxy S25** — AI Comparison:\n\n| Feature | iPhone 16 | Galaxy S25 |\n|---|---|---|\n| Price | ₹79,900 | ₹74,999 |\n| Chip | A18 Bionic | Snapdragon 8 Gen 4 |\n| Camera | 48MP + AI | 50MP + 10× zoom |\n| Battery | 3,561 mAh | 4,000 mAh |\n| Reviews | 4.8★ (12K) | 4.7★ (9.4K) |\n\n📊 *Customer reviews: iPhone 16 rated higher for software & ecosystem. S25 wins for battery and camera versatility.*\n\n💡 *Top accessories: Cases, screen protectors, and charging cables added by 68% of buyers.*",
+  'what to buy for home workout?':"Great choice! Based on purchase patterns and customer ratings, here's your **AI-curated home workout kit**:\n\n🏋️ **Core Bundle** (₹12,840 total):\n- Resistance Bands Set — ₹899 (4.9★)\n- Adjustable Dumbbells 20kg — ₹4,299 (4.8★)\n- Yoga Mat Premium — ₹1,499 (4.7★)\n- Jump Rope Pro — ₹349 (4.8★)\n- Pull-up Bar (door) — ₹1,299 (4.6★)\n\n📊 *87% of customers who bought this bundle reported achieving fitness goals within 90 days.*\n💰 *Bundle discount: save ₹1,200 vs individual purchase.*",
+  'accessories for a new dslr camera':"Here are the **must-have DSLR accessories** based on purchase patterns from 84,000 DSLR buyers:\n\n📸 **Starter Kit** (42.8% attach rate):\n1. Memory Card 64GB (SanDisk) — ₹1,299\n2. Camera Bag (Lowepro) — ₹2,499\n3. Tripod (Gorilla) — ₹1,849\n4. UV Filter Set — ₹699\n5. Remote Shutter — ₹349\n6. Sensor Cleaning Kit — ₹599\n\n🔒 *Also consider: Extended Warranty (added by 34% of buyers) for ₹2,999.*\n\n💡 *Total bundle ₹9,293 — AI offer: ₹8,199 with 12% bundle discount.*",
+  'review summary: sony wh-1000xm5':"📊 **AI Review Summary** — Sony WH-1000XM5 (14,280 reviews · 4.8★)\n\n✅ **What customers love:**\n- \"Best ANC I've ever tried\" (mentioned in 68% of reviews)\n- Up to 30hrs battery life\n- Exceptionally comfortable for long sessions\n- Multipoint Bluetooth connection\n\n⚠️ **Common complaints:**\n- Cannot fold flat (18% mention)\n- Touch controls occasionally sensitive\n- Premium price point\n\n📈 **Purchase confidence:** 94% of buyers would recommend.\n\n💡 *Frequently bought with:* Carrying case, headphone stand, USB-C cable."
+};
+const DEFAULT_RESPONSE="I'm analysing your query against our product catalog of 4.2M SKUs and 28M customer reviews...\n\nBased on current inventory, pricing, and personalisation signals, I've found relevant recommendations for you. Could you tell me more about your budget range or specific requirements? I can filter by price, brand, ratings, delivery speed, or margin-safe promotional offers.";
+
+function sendMsg(){
+  const inp=document.getElementById('chatInput');
+  const q=inp.value.trim();if(!q)return;
+  inp.value='';
+  addMsg(q,true);
+  setTimeout(()=>{
+    const typing=addTyping();
+    const key=Object.keys(RESPONSES).find(k=>q.toLowerCase().includes(k.toLowerCase()));
+    const response=key?RESPONSES[key]:DEFAULT_RESPONSE;
+    setTimeout(()=>{typing.remove();addMsg(response,false);},1200);
+  },200);
+}
+function sendQ(el){
+  document.getElementById('chatInput').value=el.textContent;
+  sendMsg();
+}
+function addMsg(text,isUser){
+  const area=document.getElementById('chatArea');
+  const div=document.createElement('div');
+  div.className='msg'+(isUser?' user':'');
+  const av=document.createElement('div');
+  av.className='msg-av '+(isUser?'av-user':'av-ai');
+  av.textContent=isUser?'SS':'✦';
+  const bubble=document.createElement('div');
+  bubble.className='msg-bubble '+(isUser?'bubble-user':'bubble-ai');
+  bubble.style.whiteSpace='pre-line';
+  bubble.textContent=text;
+  div.appendChild(av);div.appendChild(bubble);
+  area.appendChild(div);
+  area.scrollTop=area.scrollHeight;
+  return div;
+}
+function addTyping(){
+  const area=document.getElementById('chatArea');
+  const div=document.createElement('div');
+  div.className='msg';
+  div.innerHTML='<div class="msg-av av-ai">✦</div><div class="msg-bubble bubble-ai"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+  area.appendChild(div);area.scrollTop=area.scrollHeight;
+  return div;
+}
+function handleGlobalSearch(e){
+  if(e.key==='Enter'){
+    const q=e.target.value.trim();
+    if(q){document.getElementById('chatInput').value=q;go('assistant',document.querySelectorAll('.nav-item')[8]);setTimeout(sendMsg,200);}
+    e.target.value='';
+  }
+}
+
+// ── INIT ──
+buildCharts('dashboard');
+</script>
+</body>
+</html>
